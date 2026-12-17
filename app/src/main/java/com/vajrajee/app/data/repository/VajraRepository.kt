@@ -130,12 +130,9 @@ class VajraRepository @Inject constructor(
 
     suspend fun seedDatabaseIfNeeded() {
         if (quoteDao.getAllQuotesOnce().isEmpty()) {
-            val today = LocalDate.now().toEpochDay()
             quoteDao.insertAll(SeedData.quotes())
-            backlogDao.insertAll(SeedData.backlogs(today))
             quizDao.insertAll(SeedData.starterQuizQuestions())
             blockedAppDao.insertAll(SeedData.defaultBlockedApps())
-            studySessionDao.insertAll(SeedData.starterStudySessions(today))
         }
     }
 }

@@ -16,6 +16,7 @@ import androidx.compose.material.icons.rounded.BarChart
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.Checklist
 import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -49,6 +50,7 @@ import com.vajrajee.app.ui.screens.backlogs.BacklogsScreen
 import com.vajrajee.app.ui.screens.focus.FocusScreen
 import com.vajrajee.app.ui.screens.focus.FocusViewModel
 import com.vajrajee.app.ui.screens.quiz.QuizScreen
+import com.vajrajee.app.ui.screens.shield.ShieldScreen
 import com.vajrajee.app.ui.screens.stats.StatsScreen
 import com.vajrajee.app.ui.screens.today.TodayScreen
 import com.vajrajee.app.ui.theme.MutedText
@@ -61,6 +63,7 @@ import com.vajrajee.app.ui.theme.VoidBlack
 sealed class VajraRoute(val route: String, val label: String, val icon: ImageVector? = null) {
     data object Today : VajraRoute("today", "Today", Icons.Rounded.Home)
     data object Focus : VajraRoute("focus", "Focus", Icons.Rounded.Timer)
+    data object Shield : VajraRoute("shield", "Shield", Icons.Rounded.Shield)
     data object Backlogs : VajraRoute("backlogs", "Backlogs", Icons.Rounded.Checklist)
     data object Stats : VajraRoute("stats", "Stats", Icons.Rounded.BarChart)
     data object Quiz : VajraRoute("quiz?mistakesOnly={mistakesOnly}", "Quiz") {
@@ -71,6 +74,7 @@ sealed class VajraRoute(val route: String, val label: String, val icon: ImageVec
 private val bottomNavItems = listOf(
     VajraRoute.Today,
     VajraRoute.Focus,
+    VajraRoute.Shield,
     VajraRoute.Backlogs,
     VajraRoute.Stats
 )
@@ -211,6 +215,12 @@ fun VajraNavHost() {
 
                     composable(VajraRoute.Focus.route) {
                         FocusScreen()
+                    }
+
+                    composable(VajraRoute.Shield.route) {
+                        ShieldScreen(
+                            onOpenFocus = { navigateTab(VajraRoute.Focus.route) }
+                        )
                     }
 
                     composable(VajraRoute.Backlogs.route) {

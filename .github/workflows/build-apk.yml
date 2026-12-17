@@ -27,11 +27,22 @@ jobs:
         with:
           gradle-version: '8.10.2'
 
-      - name: Build Debug APK
-        run: gradle assembleDebug --no-daemon
-
-      - name: Rename APK for Release
-        run: cp app/build/outputs/apk/debug/app-debug.apk RankPulse-JEE-v1.0.0.apk
+      - name: Build APK (Signed Release if Keystore Secret exists, else Debug)
+        env:
+          KEYSTORE_B64: ${{ secrets.RANKPULSE_KEYSTORE_B64 }}
+          RANKPULSE_KEYSTORE_PASSWORD: ${{ secrets.RANKPULSE_KEYSTORE_PASSWORD }}
+          RANKPULSE_KEY_ALIAS: ${{ secrets.RANKPULSE_KEY_ALIAS }}
+          RANKPULSE_KEY_PASSWORD: ${{ secrets.RANKPULSE_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 --decode > rankpulse-release.jks
+            export RANKPULSE_KEYSTORE_PATH="$PWD/rankpulse-release.jks"
+            gradle assembleRelease --no-daemon
+            cp app/build/outputs/apk/release/app-release.apk RankPulse-JEE-v1.0.0.apk
+          else
+            gradle assembleDebug --no-daemon
+            cp app/build/outputs/apk/debug/app-debug.apk RankPulse-JEE-v1.0.0.apk
+          fi
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
@@ -44,5 +55,5 @@ jobs:
         with:
           tag_name: v1.0.0
           name: RankPulse JEE v1.0.0
-          body: "RankPulse JEE — Tablet & Phone OLED Dark Academia study suite for JEE Main & Advanced aspirants."
+          body: "RankPulse JEE v1.0.0 — Clean start (zero pre-fed user data), dedicated Distraction Shield section, tablet-adaptive OLED Dark Academia UI."
           files: RankPulse-JEE-v1.0.0.apk

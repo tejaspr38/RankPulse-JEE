@@ -31,9 +31,7 @@ object DatabaseModule {
             context,
             VajraDatabase::class.java,
             "vajra_jee.db"
-        )
-            .fallbackToDestructiveMigration()
-            .build()
+        ).build()
     }
 
     @Provides fun provideStudySessionDao(db: VajraDatabase): StudySessionDao = db.studySessionDao()
