@@ -145,9 +145,27 @@ object SeedData {
             val chem = 45 + ((offset * 23) % 90)
             val math = 75 + ((offset * 41) % 130)
             val dayMillis = now - offset * 86_400_000L
-            sessions += StudySessionEntity(Subject.PHYSICS, phy, "Deep 50/10", dayMillis, day)
-            sessions += StudySessionEntity(Subject.CHEMISTRY, chem, "Sprint 25/5", dayMillis + 1000, day)
-            sessions += StudySessionEntity(Subject.MATHEMATICS, math, "Deep 50/10", dayMillis + 2000, day)
+                     sessions += StudySessionEntity(
+             subject = Subject.PHYSICS,
+             durationMinutes = phy,
+             modeName = "Deep 50/10",
+             completedAtMillis = dayMillis,
+             epochDay = day
+         )
+         sessions += StudySessionEntity(
+             subject = Subject.CHEMISTRY,
+             durationMinutes = chem,
+             modeName = "Sprint 25/5",
+             completedAtMillis = dayMillis + 1000,
+             epochDay = day
+         )
+         sessions += StudySessionEntity(
+             subject = Subject.MATHEMATICS,
+             durationMinutes = math,
+             modeName = "Deep 50/10",
+             completedAtMillis = dayMillis + 2000,
+             epochDay = day
+         )
         }
         return sessions
     }
