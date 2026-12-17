@@ -52,7 +52,7 @@ class DailyMotivationWorker @AssistedInject constructor(
 
         val notification = NotificationCompat.Builder(context, VajraApp.CHANNEL_DAILY_QUOTE)
             .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
-            .setContentTitle("7:00 AM • Vajra JEE Discipline")
+            .setContentTitle("7:00 AM • RankPulse JEE Discipline")
             .setContentText(quote.text)
             .setStyle(NotificationCompat.BigTextStyle().bigText("\"${quote.text}\"\n— ${quote.author}"))
             .setContentIntent(pendingIntent)

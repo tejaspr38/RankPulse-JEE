@@ -1,9 +1,12 @@
-name: Build Vajra JEE APK
+name: Build RankPulse JEE APK
 
 on:
   push:
     branches: [ main, master ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -27,8 +30,19 @@ jobs:
       - name: Build Debug APK
         run: gradle assembleDebug --no-daemon
 
-      - name: Upload Debug APK
+      - name: Rename APK for Release
+        run: cp app/build/outputs/apk/debug/app-debug.apk RankPulse-JEE-v1.0.0.apk
+
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: VajraJEE-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: RankPulse-JEE-v1.0.0
+          path: RankPulse-JEE-v1.0.0.apk
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: RankPulse JEE v1.0.0
+          body: "RankPulse JEE — Tablet & Phone OLED Dark Academia study suite for JEE Main & Advanced aspirants."
+          files: RankPulse-JEE-v1.0.0.apk

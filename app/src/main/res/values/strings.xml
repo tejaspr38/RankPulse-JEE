@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Vajra JEE</string>
-    <string name="accessibility_service_label">Vajra JEE Distraction Shield</string>
+    <string name="app_name">RankPulse JEE</string>
+    <string name="accessibility_service_label">RankPulse Distraction Shield</string>
     <string name="accessibility_service_description">Monitors foreground app switches during active focus sessions to block distracting apps.</string>
 </resources>

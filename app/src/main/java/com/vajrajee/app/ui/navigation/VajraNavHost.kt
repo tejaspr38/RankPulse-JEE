@@ -156,7 +156,7 @@ fun VajraNavHost() {
                             modifier = Modifier.size(28.dp)
                         )
                         Text(
-                            text = "VAJRA",
+                            text = "RANKPULSE",
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = PrimaryText

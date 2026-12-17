@@ -90,7 +90,7 @@ class BlockerOverlayActivity : ComponentActivity() {
                             )
                             Spacer(modifier = Modifier.height(10.dp))
                             Text(
-                                text = "Vajra Shield blocked $blockedPkg while your active study timer is running.",
+                                text = "RankPulse Shield blocked $blockedPkg while your active study timer is running.",
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MutedText,
                                 textAlign = TextAlign.Center
